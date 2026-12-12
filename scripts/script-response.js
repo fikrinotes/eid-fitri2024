@@ -1,46 +1,41 @@
-var heading = document.getElementById("heading");
-var message = document.getElementById("message");
+// Draws a card into an element. Used by the live preview and by the recipient's page.
+function renderCard(element, card) {
+    element.className = "card theme-" + THEMES[card.theme].id;
 
-const searchParams = new URLSearchParams(window.location.search);
-var nama = searchParams.get('nama');
-var pesan = searchParams.get('pesan');
+    const line = (tag, className, text) => {
+        const node = document.createElement(tag);
+        node.className = className;
+        node.textContent = text; // never innerHTML: the text comes from the link
+        node.dir = "auto";
+        return node;
+    };
 
-// tes
-console.log(nama);
-console.log(pesan);
-// selesai tes
+    const text = document.createElement("div");
+    text.className = "card-text";
+    const arabic = line("p", "card-arabic", "عيد مبارك");
+    arabic.lang = "ar";
+    text.append(
+        arabic,
+        line("h1", "card-heading", "Selamat Idul Fitri,\n" + card.to + "!"),
+        line("p", "card-message", card.message)
+    );
+    if (card.from) text.append(line("p", "card-from", card.from));
+    if (card.year) text.append(line("p", "card-year", "1 Syawal " + card.year + " H"));
 
-var list_pesan = [
-    "Semoga limpahan rahmat dan berkah Allah SWT senantiasa menyertai kita semua.",
-    "Semoga amal ibadah kita diterima Allah SWT dan kita menjadi pribadi yang lebih baik.",
-    "Semoga kebahagiaan dan kedamaian selalu hadir di hati dan keluarga kita.",
-    "Semoga di hari yang fitri ini, hati kita juga kembali suci dan fitrah.",
-    "Semoga di hari raya ini, kita dapat menyebarkan cinta dan kasih sayang kepada sesama.",
-    "Taqabbalallahu Minna Wa Minkum, semoga Allah SWT memberikan ampunan atas segala dosa dan kesalahan kita.",
-    "Mari kita saling memaafkan dan mempererat tali silaturahmi." 
-]
-
-var list_ucapan = [
-    "Selamat Hari Raya Idul Fitri 1445 H, ",
-    "Selamat Lebaran, "
-];
-
-// decrypt
-var nama_decrypted = CryptoJS.AES.decrypt(nama, "rahasia").toString(CryptoJS.enc.Utf8).replaceAll("%20", " ");
-var pesan_decrypted = CryptoJS.AES.decrypt(pesan, "rahasia").toString(CryptoJS.enc.Utf8).replaceAll("%20", " ");
-if (pesan_decrypted == "") {
-    pesan_decrypted = list_pesan[getRandomInt(7)];
+    const area = document.createElement("div");
+    area.className = "card-area";
+    area.append(text);
+    element.replaceChildren(area);
+    fitCard(element);
 }
 
-
-var ucapan = list_ucapan[getRandomInt(2)];
-
-console.log(nama_decrypted);
-console.log(pesan_decrypted);
-heading.innerHTML = ucapan + nama_decrypted + "!";
-message.innerHTML = pesan_decrypted;
-
-
-function getRandomInt(max) {
-    return Math.floor(Math.random() * max);
-  }
+// Shrinks the text until it fits the free space in the artwork.
+function fitCard(element) {
+    const area = element.firstElementChild;
+    if (!area || !area.clientHeight) return;
+    let scale = 1;
+    do {
+        element.style.setProperty("--fit", scale.toFixed(2));
+        scale -= 0.04;
+    } while (scale > 0.4 && area.firstElementChild.offsetHeight > area.clientHeight);
+}

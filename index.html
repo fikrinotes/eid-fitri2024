@@ -1,57 +1,120 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../../logo_fix.png" height=250px>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Kartu Ucapan Lebaran Digital - A Project of Fikri Mulyana S</title>
-    <meta name="theme-color" content="#865b29"/>
-
-    <meta name="title" content="Kartu Ucapan Lebaran Digital - A Project of Fikri Mulyana S">
     <meta name="description" content="Sampaikan Harapan dan Do'a Anda untuk Orang yang Anda Sayangi">
-    
-    <!-- Open Graph / Facebook -->
+    <meta name="theme-color" content="#0b4f40">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://fikrinotes.netlify.app/">
     <meta property="og:title" content="Kartu Ucapan Lebaran Digital - A Project of Fikri Mulyana S">
     <meta property="og:description" content="Sampaikan Harapan dan Do'a Anda untuk Orang yang Anda Sayangi">
-    <meta property="og:image" content="https://fikrinotes.github.io/eid-app/assets/home-background-phone-2.jpg">
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://fikrinotes.netlify.app/">
-    <meta property="twitter:title" content="Kartu Ucapan Lebaran Digital - A Project of Fikri Mulyana S">
-    <meta property="twitter:description" content="Sampaikan Harapan dan Do'a Anda untuk Orang yang Anda Sayangi">
-    <meta property="twitter:image" content="https://fikrinotes.github.io/eid-app/assets/home-background-phone-2.jpg">
+    <meta property="og:image" content="https://fikrinotes.github.io/eid-fitri2024/assets/home-background-phone-2.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b4f40'/%3E%3Cpath d='M20 6a10.500 10.500 0 1 0 6 15A9 9 0 0 1 20 6z' fill='%23ffd257'/%3E%3C/svg%3E">
 
-    <!-- font Awesome CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
-    <!-- stylesheet -->
-    <link rel="stylesheet" href="styles/home.css">
-
-    <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Berkshire+Swash&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
-    <!-- Crypto JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js" integrity="sha512-a+SUDuwNzXDvz4XrIcXHuCf089/iJAoN4lmrXJg18XnduKK6YlDHNRalv4yd1N40OKI80tFidF+rqTFKGPoWFQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="styles/home.css">
+    <link rel="stylesheet" href="styles/response.css">
 </head>
 
 <body>
-    <div id="heading">Ucapkan Selamat Lebaran kepada Keluarga, Kerabat, dan Teman Anda!</div>
+    <noscript><p class="noscript">Aktifkan JavaScript untuk membuat dan membuka kartu.</p></noscript>
 
-    <form action="" id="formulir">
-        <label for="nama">Nama Penerima </label>
-        <input type="text" id="nama">
+    <!-- Creating and sharing a card -->
+    <main id="create" class="create" hidden>
+        <div class="scene" aria-hidden="true"></div>
+        <div class="hangings" aria-hidden="true">
+            <i class="lantern"></i><i class="ketupat"></i><i class="lantern"></i><i class="ketupat"></i><i class="lantern"></i>
+        </div>
 
-        <label for="pesan">Pesan (Opsional) </label>
-        <input type="text" id="pesan">
+        <h1>Ucapkan selamat Lebaran kepada keluarga, kerabat, dan teman</h1>
 
-        <button type="button" onclick="push_button()"> <span id="loading" class=""></span> Buat Pesan</button>
-    </form>
+        <div class="panel">
+            <form id="formulir" novalidate>
+                <div class="names">
+                    <div class="field">
+                        <label for="nama">Nama penerima</label>
+                        <input type="text" id="nama" maxlength="40" autocomplete="off" autocapitalize="words" enterkeyhint="go" aria-describedby="nama-error">
+                        <p class="error" id="nama-error" role="alert"></p>
+                    </div>
+                    <div class="field">
+                        <label for="pengirim">Nama Anda <span>(opsional)</span></label>
+                        <input type="text" id="pengirim" maxlength="40" autocomplete="name" autocapitalize="words" enterkeyhint="go">
+                    </div>
+                </div>
 
+                <div class="field">
+                    <div class="label-row">
+                        <label for="pesan">Pesan <span>(opsional)</span></label>
+                        <button type="button" class="text-button" id="ganti-pesan">Ganti ucapan</button>
+                    </div>
+                    <textarea id="pesan" rows="3" maxlength="240" aria-describedby="pesan-count"></textarea>
+                    <p class="hint" id="pesan-count"></p>
+                </div>
+
+                <fieldset>
+                    <legend>Tema kartu</legend>
+                    <div class="themes" id="tema"></div>
+                </fieldset>
+
+                <button type="submit" class="button primary">Buat kartu</button>
+            </form>
+
+            <section id="share" aria-labelledby="share-title" hidden>
+                <h2 id="share-title" tabindex="-1"></h2>
+                <p id="share-note">Salin link ini dan kirim ke penerima. Kartunya langsung terbuka.</p>
+
+                <label for="link">Link kartu</label>
+                <input type="text" id="link" readonly>
+                <button type="button" class="button primary" id="salin" data-copy>Salin link</button>
+
+                <div class="actions">
+                    <a class="button" id="whatsapp" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
+                    <button type="button" class="button" id="bagikan" hidden>Bagikan ke aplikasi lain</button>
+                    <a class="button" id="lihat">Lihat kartu</a>
+                </div>
+
+                <div class="after">
+                    <button type="button" class="text-button" id="ubah">Ubah kartu</button>
+                    <button type="button" class="text-button" id="baru">Buat kartu baru</button>
+                </div>
+            </section>
+        </div>
+
+        <div class="preview">
+            <div class="fan">
+                <div class="fan-card" id="fan-left" aria-hidden="true"></div>
+                <div class="fan-card" id="fan-right" aria-hidden="true"></div>
+                <div class="card" id="preview" role="img" aria-label="Pratinjau kartu"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- What the recipient sees -->
+    <main id="view" class="view" hidden>
+        <article class="card" id="card"></article>
+        <div class="view-actions">
+            <button type="button" class="button" data-copy>Salin link</button>
+            <button type="button" class="button" data-home>Buat kartu sendiri</button>
+        </div>
+    </main>
+
+    <!-- Damaged or incomplete link -->
+    <main id="broken" class="broken" hidden>
+        <h1>Kartu ini tidak bisa dibuka</h1>
+        <p>Link-nya mungkin terpotong saat disalin. Minta pengirim untuk mengirim ulang link lengkapnya.</p>
+        <button type="button" class="button primary" data-home>Buat kartu sendiri</button>
+    </main>
+
+    <p class="toast" id="toast" role="status"></p>
+
+    <script src="scripts/themes.js"></script>
+    <script src="scripts/link.js"></script>
+    <script src="scripts/script-response.js"></script>
     <script src="scripts/script.js"></script>
 </body>
 </html>

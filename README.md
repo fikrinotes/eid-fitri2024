@@ -9,10 +9,12 @@ Sebuah aplikasi web sederhana untuk mengirimkan ucapan selamat Idul Fitri 1445 H
 * **Interaktif & Responsif**: Tampilan yang menyesuaikan dengan perangkat mobile maupun desktop.
 * **Manajemen Pesan**: Pengiriman pesan antar pengguna hanya dengan memanfaatkan teknologi frontend.
 * **Custom Message**: Pesan ucapan yang dipersonalisasi.
+* **8 Tema Kartu**: Pratinjau kartu langsung berubah sesuai tema yang dipilih.
+* **Link Pendek**: Isi kartu tersimpan di dalam link, tanpa server, dengan tombol salin link.
 
 ## 🛠️ Tech Stack
-* **Frontend**: HTML5, CSS3, JavaScript, Crypto.js
-* **Font**: FontAwesome, Google Font
+* **Frontend**: HTML5, CSS3, JavaScript
+* **Font**: Google Font
 * **Deployment**: GitHub Pages
 
 ## 🚀 Download
